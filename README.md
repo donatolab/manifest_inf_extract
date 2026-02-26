@@ -4,7 +4,10 @@ A generic, configurable tool for scanning `.manifest` files (or any text-based f
 
 Originally created to extract **DON IDs** from deep-storage manifest archives, the tool is fully parameterised and can match any pattern you define in the configuration file.
 
-> If you want to **quickly find DON IDs** in your manifests simply open configure the environment and run the `Quick_use.ipynb` notebook in the `examples` folder. For a detailed walkthrough of all features and configuration options, see `Usage_explanation.ipynb`.
+> If you want to **quickly find DON IDs** in your manifests simply open configure the environment and run the `Quick_use.ipynb` notebook in the `examples` folder. For a detailed walkthrough of all features and configuration options, see `Usage_explanation.ipynb`. 
+
+> Ensure that you mounted the relevant storage paths before running the notebooks as [explained in the Wiki](https://wiki.biozentrum.unibas.ch/spaces/BZRGFD02/pages/603605459/Deep+Storage+Donato+Lab): 
+> - `\\puma.scicore.p.unibas.ch\biopz-a-scicore-rg-fd02-data01$`
 
 ---
 
