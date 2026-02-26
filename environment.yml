@@ -1,0 +1,12 @@
+name: manifest-extract
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pyyaml>=6.0
+  - pip
+  - pip:
+      - jupyter
+      - notebook
+      - -e .   # install this repository as an editable package

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manifest-extract"
+version = "0.1.0"
+description = "Generic regex-based manifest file scanner"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6.0"]
+
+[tool.setuptools]
+# extract.py lives in src/ and is exposed as a top-level module after install
+package-dir = {"" = "src"}
+py-modules = ["extract"]

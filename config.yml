@@ -1,0 +1,90 @@
+# =============================================================================
+# config.yml - Manifest Extraction Configuration
+# =============================================================================
+#
+# This file controls every aspect of a scan run. All settings here can be
+# overridden from the command line (see README.md for full CLI reference).
+#
+# Usage:
+#   python src/cli.py                        # use this file automatically
+#   python src/cli.py --config config.yml    # explicit path
+#   python src/cli.py --path "P:/data"       # override directories only
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# directories
+#   List of absolute (or relative) paths to scan.
+#   Each entry is scanned for files matching 'file_extension' below.
+#   Multiple paths are supported — all results are collected together.
+#
+#   CLI override: --path "P:/path/one" "P:/path/two"
+# -----------------------------------------------------------------------------
+directories:
+  - "P:/deepstorage/20240423"
+  # - "P:/deepstorage/20240424"   # uncomment to add more paths
+
+
+# -----------------------------------------------------------------------------
+# file_extension
+#   Only files whose name ends with this extension are read.
+#   Use an empty string ("") to scan every file regardless of extension.
+#
+#   CLI override: --extension ".manifest"
+# -----------------------------------------------------------------------------
+file_extension: ".manifest"
+
+
+# -----------------------------------------------------------------------------
+# recursive
+#   false → scan only the top-level of each directory (default)
+#   true  → walk all sub-directories recursively
+#
+#   CLI override: --recursive
+# -----------------------------------------------------------------------------
+recursive: false
+
+
+# -----------------------------------------------------------------------------
+# patterns
+#   One or more named regex patterns to search for inside each file.
+#   Each pattern entry has:
+#
+#     name             – human-readable label used in the output
+#     pattern          – Python-compatible regular expression
+#     case_insensitive – true (default) performs a case-insensitive search
+#
+#   Add as many patterns as needed. All patterns are applied to every file
+#   in a single pass.
+# -----------------------------------------------------------------------------
+patterns:
+  - name: DON_ID
+    # Matches "DON" followed by an optional hyphen and one or more digits.
+    # Examples matched: DON12345  DON-12345  don12345  don-12345
+    pattern: "DON-?\\d+"
+    case_insensitive: true
+
+  # ---- Example: match a UUID-like identifier --------------------------------
+  # - name: UUID
+  #   pattern: "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+  #   case_insensitive: false
+
+  # ---- Example: match an ISO date (YYYY-MM-DD) ------------------------------
+  # - name: DATE
+  #   pattern: "\\b\\d{4}-\\d{2}-\\d{2}\\b"
+  #   case_insensitive: false
+
+  # ---- Example: match an email address --------------------------------------
+  # - name: EMAIL
+  #   pattern: "[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}"
+  #   case_insensitive: true
+
+
+# -----------------------------------------------------------------------------
+# output
+#   Controls how results are presented.
+#
+#   sort – true (default) sorts filenames and matches alphabetically
+# -----------------------------------------------------------------------------
+output:
+  sort: true
